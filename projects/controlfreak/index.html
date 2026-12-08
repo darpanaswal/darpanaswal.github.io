@@ -40,9 +40,9 @@
                 <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
                 <span>Paper<small>arXiv 2612.10031</small></span>
             </a>
-            <a class="link-card soon" href="#" aria-disabled="true">
+            <a class="link-card" href="https://github.com/darpanaswal/ControlFreak">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
-                <span>Code<small>GitHub · coming soon</small></span>
+                <span>Code<small>GitHub</small></span>
             </a>
             <a class="link-card" href="#taxonomy">
                 <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
@@ -258,6 +258,46 @@
         </div>
     </section>
 
+    <!-- ============================== Try it -->
+    <section id="try" class="wrap">
+        <h2>Try it</h2>
+        <p>ControlFreak runs on Claude, through your Claude Code login (a Claude subscription works) or the
+            Anthropic API.</p>
+
+        <div class="code-block">
+            <button class="copy" type="button" data-copy="install">Copy</button>
+<pre id="install"><code><span class="c"># install the package and the Claude Code skill</span>
+pip install git+https://github.com/darpanaswal/ControlFreak.git
+controlfreak install</code></pre>
+        </div>
+
+        <div class="modes">
+            <article class="mode">
+                <h3><code>--report</code> <span>the full audit</span></h3>
+                <div class="code-block small">
+                    <button class="copy" type="button" data-copy="cmd-report">Copy</button>
+                    <pre id="cmd-report"><code>controlfreak --report paper.pdf</code></pre>
+                </div>
+                <p>Steps 1 to 5. Writes <code>report.html</code>: each claim, its open risks, and the missing
+                    controls grouped into suggestions.</p>
+            </article>
+            <article class="mode">
+                <h3><code>--analysis</code> <span>claims and judgements</span></h3>
+                <div class="code-block small">
+                    <button class="copy" type="button" data-copy="cmd-analysis">Copy</button>
+                    <pre id="cmd-analysis"><code>controlfreak --analysis paper.pdf</code></pre>
+                </div>
+                <p>Steps 1 to 3, for many papers at once: the claims and one judgement per empirical claim, as
+                    JSON lines. Running <code>--report</code> afterwards adds steps 4 and 5.</p>
+            </article>
+        </div>
+
+        <p class="aside">With the skill installed, you can also open Claude Code next to the PDF and ask
+            <em>“Diagnose the paper paper.pdf”</em>. Add <code>--provider api</code> to call the Anthropic API
+            with <code>ANTHROPIC_API_KEY</code>. Both use Claude Haiku 5.5 by default. A run takes a few minutes.
+            Finished calls are kept, so an interrupted run resumes where it stopped.</p>
+    </section>
+
     <!-- ============================== Example -->
     <section id="example" class="wrap">
         <h2>Example report</h2>
@@ -336,7 +376,7 @@
 
 <footer>
     <div class="wrap">
-        <p>© 2026 <a href="../../index.html">Darpan Aswal</a></p>
+        <p>© 2026 <a href="../../index.html">Darpan Aswal</a> · <a href="https://github.com/darpanaswal/ControlFreak">ControlFreak on GitHub</a></p>
     </div>
 </footer>
 

@@ -14,8 +14,14 @@
     --llm-bg: #fdeee2;
     --code: #2f3a48;         /* code steps */
     --code-bg: #e9edf2;
-    --risk: #9b2f46;
+    --risk: #9b2f46;         /* taxonomy colours follow the paper's figures */
     --risk-bg: #fbe8ec;
+    --method: #1d3f7a;
+    --method-bg: #dfe8f5;
+    --claim: #6e5200;
+    --claim-bg: #faefcc;
+    --control: #1d6a4d;
+    --control-bg: #dff1e8;
     --pre-bg: #13191f;
     --pre-text: #e8edf1;
     --pre-comment: #9aa7b3;
@@ -42,6 +48,7 @@ img { max-width: 100%; }
 .hero { background: var(--brand); color: var(--on-brand); padding: 3.2rem 0 2.6rem; text-align: center; }
 .eyebrow { margin: 0 0 0.4rem; font: 600 0.95rem/1 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-brand-muted); }
 .hero h1 { margin: 0 auto 1.1rem; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; color: var(--on-brand); }
+.subtitle { margin: -0.4rem auto 1.2rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 500; color: var(--on-brand-muted); text-wrap: balance; }
 .authors { margin: 0 auto 0.5rem; max-width: 780px; font-size: 1.05rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.1rem; }
 .authors span { white-space: nowrap; }
 .affil { margin: 0 0 1.8rem; font-size: 0.88rem; color: var(--on-brand-muted); line-height: 1.6; }
@@ -92,8 +99,8 @@ main p { max-width: 72ch; }
 .mode p { font-size: 0.95rem; }
 
 /* ---------- pipeline */
-.pipeline { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-top: 1.4rem; }
-.phase { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; border: 2px solid var(--brand); border-radius: 14px; padding: 1.8rem 0.6rem 0.6rem; }
+.pipeline { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; margin-top: 1.4rem; }
+.phase { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; border: 2px solid var(--brand); border-radius: 14px; padding: 1.8rem 0.6rem 0.6rem; }
 .phase.report { grid-template-columns: repeat(2, 1fr); border-style: dashed; }
 .phase::before {
     content: attr(data-label); position: absolute; top: -0.8rem; left: 0.8rem; padding: 0 0.5rem;
@@ -113,14 +120,42 @@ main p { max-width: 72ch; }
 .shot-cta { position: absolute; right: 0.8rem; bottom: 0.8rem; background: var(--brand); color: var(--on-brand); font-weight: 600; font-size: 0.92rem; padding: 0.5rem 0.9rem; border-radius: 8px; }
 .shot:hover .shot-cta { background: var(--ink); }
 
-/* ---------- library */
+/* ---------- stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; margin: 1.2rem 0; }
 .stats div { background: var(--soft); border-radius: var(--radius); padding: 0.8rem 0.9rem; }
 .stats b { display: block; font-size: 1.7rem; line-height: 1.1; color: var(--brand); }
 .stats span { font-size: 0.86rem; color: var(--muted); }
-.risks { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.45rem 1.2rem; }
-.risks li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 0.6rem; align-items: baseline; font-size: 0.93rem; line-height: 1.45; }
-.risks b { padding: 0.1rem 0.45rem; border-radius: 5px; background: var(--risk-bg); color: var(--risk); font: 600 0.8rem 'JetBrains Mono', monospace; text-align: center; }
+
+/* ---------- taxonomy */
+.t-risk, .t-control, .t-method, .t-claim { padding: 0.02em 0.3em; border-radius: 4px; font-weight: 600; }
+.t-risk { background: var(--risk-bg); color: var(--risk); }
+.t-control { background: var(--control-bg); color: var(--control); }
+.t-method { background: var(--method-bg); color: var(--method); }
+.t-claim { background: var(--claim-bg); color: var(--claim); }
+.chain { list-style: none; padding: 0; margin: 1.2rem 0 0.4rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem 1.9rem; }
+.chain li { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); line-height: 1.3; }
+.chain li + li::before { content: "→"; position: absolute; left: -1.45rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; }
+.chain b { color: var(--ink); font-size: 0.95rem; }
+.chain span { font-size: 0.82rem; color: var(--muted); }
+.chain .c-method { background: var(--method-bg); border-color: transparent; }
+.chain .c-method span { color: var(--method); }
+.chain .c-claim { background: var(--claim-bg); border-color: transparent; }
+.chain .c-claim span { color: var(--claim); }
+.tax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 2rem; }
+.tax-block p, .tax-grid + .sub + p { font-size: 0.95rem; }
+.families, .claimtypes { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.9rem; font-size: 0.9rem; line-height: 1.45; }
+.families dt, .claimtypes dt { font-weight: 600; }
+.families dt { color: var(--ink); }
+.families dd { margin: 0; color: var(--method); }
+.claimtypes dt { color: var(--claim); font: 500 0.82rem/1.75 'JetBrains Mono', monospace; }
+.claimtypes dd { margin: 0; color: var(--text); }
+.risk-table { margin: 0.8rem 0 0.4rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.88rem; line-height: 1.45; }
+.rt-head, .rt-row { display: grid; grid-template-columns: 11.5rem 9.5rem 1fr 1fr; gap: 0.9rem; padding: 0.55rem 0.9rem; }
+.rt-head { background: var(--soft); font-weight: 600; color: var(--ink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.rt-row { border-top: 1px solid var(--line); }
+.rt-row b { color: var(--risk); font: 500 0.8rem/1.6 'JetBrains Mono', monospace; }
+.rt-row .at { color: var(--muted); font-size: 0.82rem; }
+.rt-row .ctl { color: var(--control); }
 
 /* ---------- field */
 .field { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 1.6rem 2rem; align-items: center; margin-top: 1rem; }
@@ -148,12 +183,17 @@ footer a { color: #ffffff; }
     .pipeline { grid-template-columns: 1fr; }
     .phase { grid-template-columns: repeat(2, 1fr); }
     .field { grid-template-columns: 1fr; }
+    .rt-head { display: none; }
+    .rt-row { grid-template-columns: 1fr; gap: 0.15rem; }
+    .rt-row .at::before { content: "arises at: "; }
+    .rt-row .ctl::before { content: "Control: "; font-weight: 600; }
 }
 @media (max-width: 480px) {
     .phase, .phase.report { grid-template-columns: 1fr; }
     .link-card { min-width: 0; flex: 1 1 140px; }
-    .risks li { grid-template-columns: 1fr; gap: 0.15rem; }
-    .risks b { justify-self: start; }
+    .families, .claimtypes { grid-template-columns: 1fr; gap: 0 0; }
+    .families dd, .claimtypes dd { margin-bottom: 0.4rem; }
+    .tax-grid { grid-template-columns: 1fr; }
     .links { margin: 0; }
 }
 .field-text p { font-size: 0.97rem; }
@@ -164,4 +204,8 @@ p code, li code { white-space: nowrap; }
 @media (max-width: 600px) {
     .code-block pre { padding-top: 2.5rem; }
     .code-block.small pre { padding-top: 0.75rem; }
+}
+@media (max-width: 600px) {
+    .chain { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+    .chain li + li::before { content: "↓"; left: 1rem; top: -1.15rem; transform: none; }
 }

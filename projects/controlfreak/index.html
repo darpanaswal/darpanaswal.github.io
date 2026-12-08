@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ControlFreak</title>
-    <meta name="description" content="ControlFreak checks every empirical claim of an interpretability paper against a curated library of methodological risks and tells you which controls are missing.">
+    <title>ControlFreak: Is AI Interpretability Out of Control?</title>
+    <meta name="description" content="A taxonomy of methodological risks in interpretability research, and ControlFreak, an LLM pipeline that audits the empirical claims of a paper and recommends the missing controls. Applied to 1,993 papers, it finds that 59% potentially miss at least one high-priority control.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -16,7 +16,8 @@
 <header class="hero">
     <div class="wrap">
         <p class="eyebrow">ControlFreak</p>
-        <h1>Getting AI Interpretability under Control</h1>
+        <h1>Is AI Interpretability Out of Control?</h1>
+        <p class="subtitle">Mapping and Auditing Methodological Risks</p>
         <p class="authors">
             <span>Darpan Aswal<sup>1,*</sup></span>
             <span>Maxime Méloux<sup>1,*</sup></span>
@@ -35,15 +36,17 @@
         </p>
 
         <nav class="links" aria-label="Project links">
-            <!-- arXiv: replace href="#" with the abstract URL and remove the "soon" class and badge once it is out. -->
-            <a class="link-card soon" href="#" aria-disabled="true" id="link-arxiv">
+            <a class="link-card" href="https://arxiv.org/abs/2612.10031">
                 <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-                <span>Paper<small>arXiv · coming soon</small></span>
+                <span>Paper<small>arXiv 2612.10031</small></span>
             </a>
-            <!-- Code: restore the GitHub link (see branch controlfreak-full) once the repo is public. -->
             <a class="link-card soon" href="#" aria-disabled="true">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                 <span>Code<small>GitHub · coming soon</small></span>
+            </a>
+            <a class="link-card" href="#taxonomy">
+                <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+                <span>Taxonomy<small>risks, claims, methods</small></span>
             </a>
             <a class="link-card" href="#example">
                 <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
@@ -51,7 +54,7 @@
             </a>
             <a class="link-card" href="https://melouxm.github.io/dead-salmons-web/">
                 <i class="fa-solid fa-fish" aria-hidden="true"></i>
-                <span>Dead Salmons<small>the framework behind it</small></span>
+                <span>Dead Salmons<small>NeurIPS 2026 oral</small></span>
             </a>
         </nav>
     </div>
@@ -61,62 +64,195 @@
 
     <section class="tldr">
         <div class="wrap">
-            <p><strong>Give ControlFreak a paper.</strong> It finds every empirical claim, checks each one against
-                the known ways interpretability results go wrong, and tells you which controls are missing,
-                ranked by how much the paper depends on them. The risks and controls come from a curated library
-                of published findings, not from the model's opinion.</p>
+            <p>Interpretability methods can produce convincing explanations even for untrained networks.
+                Methodology papers have documented many of these failures, and the controls that catch them.
+                We organize this work into a taxonomy of method families, claim types and risks, with a curated
+                set of risk sources that recommend controls for specific methods. ControlFreak uses the taxonomy
+                to audit a paper: it extracts the empirical claims, identifies the risks that could undermine
+                each one, and recommends the missing controls, with references to the risk sources behind them. On 1,993 papers from
+                eight ML and NLP venues (2024 to 2026), it finds that 59% potentially miss at least one control
+                whose outcome could challenge a central claim.</p>
+        </div>
+    </section>
+
+    <!-- ============================== Taxonomy -->
+    <section id="taxonomy" class="wrap">
+        <h2>Taxonomy</h2>
+        <p>Following <a href="https://melouxm.github.io/dead-salmons-web/">The Dead Salmons of AI
+            Interpretability</a>, we treat interpretability as statistical and causal inference. A researcher
+            specifies a task, runs a system to collect query–trace pairs, infers an explanation with an
+            interpretability method, and draws a claim from it. A <b class="t-risk">risk</b> is a failure at a
+            step of this chain that could invalidate the claim. A <b class="t-control">control</b> is an
+            experiment or analysis that detects or rules out that failure.</p>
+
+        <ol class="chain" aria-label="The inference chain">
+            <li><b>Task</b><span>(µ, ℰ, D)</span></li>
+            <li><b>System</b><span>(f, P<sub>U</sub>)</span></li>
+            <li><b>Query–trace pairs</b><span>T<sub>n</sub></span></li>
+            <li class="c-method"><b>Explanation</b><span>method family</span></li>
+            <li class="c-claim"><b>Claim</b><span>claim types</span></li>
+        </ol>
+
+        <div class="tax-grid">
+            <div class="tax-block">
+                <h3 class="sub"><span class="t-method">Method families</span></h3>
+                <p>Classify the explanation by the form it takes: 19 families in seven groups.</p>
+                <dl class="families">
+                    <dt>Attribution scores</dt><dd>input attribution, component attribution, training data attribution</dd>
+                    <dt>Mechanism models</dt><dd>circuits, causal abstraction, replacement models, global surrogates</dd>
+                    <dt>Readouts</dt><dd>probing, lenses, steering directions</dd>
+                    <dt>Descriptions</dt><dd>unit labelling, activation verbalization, self explanations</dd>
+                    <dt>Unsupervised structure</dt><dd>sparse dictionaries, geometry</dd>
+                    <dt>Summary statistics</dt><dd>performance benchmarking, internal statistics</dd>
+                    <dt>Example sets</dt><dd>counterfactual examples, example based</dd>
+                </dl>
+            </div>
+            <div class="tax-block">
+                <h3 class="sub"><span class="t-claim">Claim types</span></h3>
+                <p>Classify what a claim asserts about the explanation. One claim can have several types.</p>
+                <dl class="claimtypes">
+                    <dt>explanation fits</dt><dd>Some explanation fits the behavior.</dd>
+                    <dt>causal effect</dt><dd>The model uses it to produce the behavior.</dd>
+                    <dt>explanation is unique</dt><dd>Only this explanation or location fits.</dd>
+                    <dt>explanation generalizes</dt><dd>The claim holds beyond what was tested.</dd>
+                    <dt>stronger explanation</dt><dd>One method or model does better than another.</dd>
+                    <dt>matches human concept</dt><dd>A unit or direction matches a human concept.</dd>
+                    <dt>absence of effect</dt><dd>Something is not represented or not used.</dd>
+                </dl>
+            </div>
+        </div>
+
+        <h3 class="sub"><span class="t-risk">Risks</span> and their general <span class="t-control">controls</span></h3>
+        <p>Each risk is a rival hypothesis that would produce the same result, placed at the step of the chain
+            where it arises. A risk applies to a claim through its claim types.</p>
+        <div class="risk-table" role="table" aria-label="Risks, where they arise, and their general controls">
+            <div class="rt-head" role="row">
+                <span role="columnheader">Risk</span>
+                <span role="columnheader">Arises at</span>
+                <span role="columnheader">Rival hypothesis</span>
+                <span role="columnheader">General control</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">task not well defined</b>
+                <span role="cell" class="at">task</span>
+                <span role="cell">The claim does not say what is explained, by what kind of explanation, or how success is measured.</span>
+                <span role="cell" class="ctl">None. The query distribution, explanation class and success metric must be stated.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">effect independent of system</b>
+                <span role="cell" class="at">system</span>
+                <span role="cell">An untrained network would show the same result.</span>
+                <span role="cell" class="ctl">Run the same analysis on a null that keeps the architecture and destroys the learned mechanism.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">confounding variables</b>
+                <span role="cell" class="at">system</span>
+                <span role="cell">Input cues correlated with the property may produce the result.</span>
+                <span role="cell" class="ctl">Show the result holds when the property is decoupled from correlated cues.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">effect produced by method</b>
+                <span role="cell" class="at">system → traces, traces → explanation</span>
+                <span role="cell">The method itself may create the result.</span>
+                <span role="cell" class="ctl">Show the result does not depend on the method's own choices.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">effect is noise</b>
+                <span role="cell" class="at">traces → explanation</span>
+                <span role="cell">The result may be sampling noise.</span>
+                <span role="cell" class="ctl">Show the result is stable across the relevant sources of variation.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">selection or baseline bias</b>
+                <span role="cell" class="at">traces → explanation</span>
+                <span role="cell">The result may be the lucky winner of a search, or win only against weak or missing baselines.</span>
+                <span role="cell" class="ctl">Show the selected result survives the search that produced it, and report the search size.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">other explanations exist</b>
+                <span role="cell" class="at">traces → explanation</span>
+                <span role="cell">Other explanations fit the evidence equally well.</span>
+                <span role="cell" class="ctl">Show the alternatives fit worse.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">metric not adapted to claim</b>
+                <span role="cell" class="at">traces → explanation, explanation → claim</span>
+                <span role="cell">The metric or judge may not track the claimed property.</span>
+                <span role="cell" class="ctl">Show the metric or judge separates cases with and without the property.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">causal level mismatch</b>
+                <span role="cell" class="at">explanation → claim</span>
+                <span role="cell">The information is present, but the model may not use it.</span>
+                <span role="cell" class="ctl">Intervene on the information and show the behavior depends on it.</span>
+            </div>
+            <div class="rt-row" role="row">
+                <b role="cell">unsupported generalization</b>
+                <span role="cell" class="at">explanation → claim</span>
+                <span role="cell">The result may hold only where it was tested.</span>
+                <span role="cell" class="ctl">Show the result holds across the range the claim covers.</span>
+            </div>
+        </div>
+
+        <h3 class="sub">Risk sources</h3>
+        <p>A risk source is a paper that documents a risk for a given method family and proposes a control for
+            that setting. ControlFreak adapts its controls from the risk sources of the claim's method family.
+            When a family has none yet, it uses those of related families in the same group, then those that
+            apply to any method, then the risk's general control. New method families, risks and risk sources
+            can be added as the methodological literature grows.</p>
+        <div class="stats">
+            <div><b>19</b><span>method families</span></div>
+            <div><b>7</b><span>claim types</span></div>
+            <div><b>10</b><span>risks</span></div>
+            <div><b>67</b><span>risk sources</span></div>
+            <div><b>27</b><span>source papers</span></div>
         </div>
     </section>
 
     <!-- ============================== Pipeline -->
     <section id="how" class="wrap">
-        <h2>What happens to your paper</h2>
-        <p>Six steps. The model reads and judges; everything that decides what is checked, and how much it
-            matters, is deterministic code over a library curated by people.</p>
+        <h2>Pipeline</h2>
+        <p>ControlFreak runs in five steps. Steps 1, 3 and 4 call an LLM. Steps 2 and 5 are code over the
+            taxonomy and the risk sources.</p>
 
         <div class="pipeline" role="list">
-            <div class="phase" data-label="--analysis">
+            <div class="phase" data-label="Claim analysis">
                 <div class="step" role="listitem">
                     <span class="num">1</span>
                     <span class="chip llm">LLM</span>
                     <h3>Claim extraction</h3>
-                    <p>Each claim with its type, method, verbatim quote and importance, and the claims it rests
-                        on.</p>
+                    <p>Extracts the paper's empirical, generalized and theoretical claims. Each empirical claim gets
+                        its claim types, method families, importance, and role in each generalized claim.</p>
                 </div>
                 <div class="step" role="listitem">
                     <span class="num">2</span>
                     <span class="chip code">code</span>
-                    <h3>Routing to risks</h3>
-                    <p>Every risk that threatens the claim's types becomes a candidate.</p>
+                    <h3>Risk retrieval</h3>
+                    <p>For each empirical claim, the risks that threaten its claim types, each with up to five
+                        risk sources for its method families.</p>
                 </div>
                 <div class="step" role="listitem">
                     <span class="num">3</span>
-                    <span class="chip code">code</span>
-                    <h3>Finding retrieval</h3>
-                    <p>For each risk, up to five published findings for the claim's kind of method, with their
-                        controls.</p>
+                    <span class="chip llm">LLM</span>
+                    <h3>Judging</h3>
+                    <p>One call per empirical claim, with the paper. For each risk: whether the paper addresses it,
+                        its severity, and a control adapted to the paper's setup.</p>
                 </div>
+            </div>
+            <div class="phase report" data-label="Report">
                 <div class="step" role="listitem">
                     <span class="num">4</span>
                     <span class="chip llm">LLM</span>
-                    <h3>Judging</h3>
-                    <p>Per empirical claim, with the paper: is each risk addressed, how severe is it, and which
-                        control is missing?</p>
+                    <h3>Group risks</h3>
+                    <p>Open risks that need the same check become one suggestion, classed key, routine, secondary
+                        or minor.</p>
                 </div>
-            </div>
-            <div class="phase report" data-label="--report adds">
                 <div class="step" role="listitem">
                     <span class="num">5</span>
-                    <span class="chip llm">LLM</span>
-                    <h3>Consolidation</h3>
-                    <p>Open risks needing the same experiment become one suggestion: key, routine, secondary or
-                        minor.</p>
-                </div>
-                <div class="step" role="listitem">
-                    <span class="num">6</span>
                     <span class="chip code">code</span>
-                    <h3>Aggregation</h3>
-                    <p>Priority from severity and how much the headline rests on the claim; the report.</p>
+                    <h3>Rank &amp; report</h3>
+                    <p>Ranks each open risk by its severity, the claim's role and the claim's importance, and writes
+                        the report.</p>
                 </div>
             </div>
         </div>
@@ -124,48 +260,46 @@
 
     <!-- ============================== Example -->
     <section id="example" class="wrap">
-        <h2>What you get</h2>
-        <p>Here is ControlFreak run on one of our own papers,
+        <h2>Example report</h2>
+        <p>ControlFreak on one of our own papers,
             <a href="https://arxiv.org/abs/2606.12689"><em>Observable Patterns Are Not Explanations</em></a>
-            (EMNLP 2026): 9 generalised claims resting on 30 empirical ones, with 140 open risks grouped into
-            30 suggestions. The report starts from the paper's headline claims and the empirical claims they rest
-            on. Open one to see each open risk: why it is open, quoting the paper, and a control adapted to the
-            paper's setup, with the finding it comes from. The suggestions list the same risks grouped by the
-            check that addresses them, key checks first.</p>
+            (EMNLP 2026): 9 generalized claims resting on 30 empirical ones, with 140 open risks grouped into
+            30 suggestions. The report lists each generalized claim with the empirical claims it rests on.
+            Opening an empirical claim shows its open risks: why each is open, with a quote from the paper, and a
+            control adapted to the paper's setup, with the risk sources it draws on. The suggestions group the
+            same risks by the check that addresses them, key checks first.</p>
         <a class="shot" href="assets/example/report.html">
             <img src="assets/example/report.png" alt="The first screen of the ControlFreak report on the Observable Patterns paper" loading="lazy">
             <span class="shot-cta">Open the full report <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
         </a>
     </section>
 
-    <!-- ============================== Library -->
-    <section id="library" class="wrap">
-        <h2>Grounded in a findings library, not the model's opinion</h2>
-        <p>Methodology papers have documented when probes, saliency maps, circuits and sparse autoencoders give
-            false positives, and which controls catch them. ControlFreak collects these findings in one library,
-            tied to the methods they apply to. The judge can only raise risks from the library, and adapts
-            controls from its findings.</p>
-        <div class="stats">
-            <div><b>10</b><span>risks</span></div>
-            <div><b>7</b><span>claim types</span></div>
-            <div><b>19</b><span>method families</span></div>
-            <div><b>27</b><span>source papers</span></div>
-            <div><b>67</b><span>findings with controls</span></div>
+    <!-- ============================== Field -->
+    <section id="field" class="wrap">
+        <h2>How often do papers miss a control?</h2>
+        <p>We applied ControlFreak with Claude Haiku 5.5 to 1,993 interpretability papers on language models
+            from ACL, EMNLP, NAACL, EACL, COLM, ICLR, ICML and NeurIPS, 2024 to 2026, with 31,821 empirical
+            claims among them.</p>
+        <div class="field">
+            <figure>
+                <img src="assets/overview.svg" alt="Histogram of papers by number of potentially missing high-priority controls: 59% of papers miss at least one. Below, an example claim with its risk and control." loading="lazy">
+            </figure>
+            <div class="field-text">
+                <p class="big"><b>59%</b> of papers potentially miss at least one high-priority control.</p>
+                <p>A high-priority control addresses a high-severity risk for an empirical claim central to a
+                    headline claim: a plausible outcome of the control would falsify the claim. Most of these
+                    papers miss one or two.</p>
+                <p>The most common such risk is <span class="t-risk">effect independent of system</span>: the
+                    analysis is not repeated on a randomized or untrained network.</p>
+                <p>A missing control leaves an alternative explanation open. The claim may still hold.</p>
+            </div>
+            <figure class="wide">
+                <div class="scroll-x"><img src="assets/matrix.svg" alt="For each method family, the share of its potentially missing high-priority controls by claim type and by risk." loading="lazy"></div>
+                <figcaption><b>Missing high-priority controls by method family.</b> Share of each family's
+                    potentially missing high-priority controls by claim type (left) and risk (right), in %, with
+                    the total count next to each family.</figcaption>
+            </figure>
         </div>
-        <h3 class="sub">The ten risks</h3>
-        <ul class="risks">
-            <li><b>Ill-posed</b> The claim does not say what is explained, how, or how success is measured.</li>
-            <li><b>Chance</b> The result may be sampling noise.</li>
-            <li><b>Selection</b> The lucky winner of a search, or a win against weak baselines.</li>
-            <li><b>Untrained</b> An untrained network would show the same result.</li>
-            <li><b>Confound</b> Input cues correlated with the property may produce the result.</li>
-            <li><b>Artifact</b> The method itself may create the result.</li>
-            <li><b>Alternative</b> Other explanations fit the evidence equally well.</li>
-            <li><b>Unused</b> It is there, but the model may not use it.</li>
-            <li><b>Scope</b> The result may hold only where it was tested.</li>
-            <li><b>Measurement</b> The metric or judge may not track the claimed property.</li>
-        </ul>
-        <p>The library grows with the field: a new finding is one YAML file.</p>
     </section>
 
     <!-- ============================== Cite -->
@@ -173,16 +307,16 @@
         <h2>Citation</h2>
         <div class="code-block">
             <button class="copy" type="button" data-copy="bibtex">Copy</button>
-<!-- arXiv: fill in the identifier once the preprint is out. -->
-<pre id="bibtex"><code>@misc{aswal_controlfreak,
-  title         = {Getting {AI} Interpretability under Control},
+<pre id="bibtex"><code>@misc{aswal2026controlfreak,
+  title         = {Is {AI} Interpretability Out of Control? Mapping and Auditing Methodological Risks},
   author        = {Aswal, Darpan and M{\'e}loux, Maxime and Helmers, Flora and Zhou, Yongxin
                    and Zhang, Xinhao and Dirupo, Giada and Portet, Fran{\c{c}}ois
                    and Li, Chuyuan and Peyrard, Maxime},
-  year          = {XXXX},
-  eprint        = {XXXX.XXXXX},
+  year          = {2026},
+  eprint        = {2612.10031},
   archivePrefix = {arXiv},
-  note          = {Preprint coming soon}
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.10031}
 }</code></pre>
         </div>
     </section>
@@ -193,8 +327,8 @@
         <a class="related" href="https://melouxm.github.io/dead-salmons-web/">
             <i class="fa-solid fa-fish" aria-hidden="true"></i>
             <span><b>The Dead Salmons of AI Interpretability</b>
-                Méloux, Dirupo, Portet and Peyrard (NeurIPS 2026 position track). Frames interpretability as
-                statistical inference; ControlFreak's risks follow its inference chain.</span>
+                Méloux, Dirupo, Portet and Peyrard. NeurIPS 2026, oral, position paper track. The statistical and
+                causal view of interpretability that our taxonomy builds on.</span>
         </a>
     </section>
 

@@ -261,12 +261,12 @@
     <!-- ============================== Try it -->
     <section id="try" class="wrap">
         <h2>Try it</h2>
-        <p>ControlFreak runs on Claude, through your Claude Code login (a Claude subscription works) or the
-            Anthropic API.</p>
+        <p>ControlFreak runs in Claude Code, Codex or Antigravity, through the login you already have (no API key
+            needed), or on the Anthropic API. It works with any of their models, at any effort level.</p>
 
         <div class="code-block">
             <button class="copy" type="button" data-copy="install">Copy</button>
-<pre id="install"><code><span class="c"># install the package and the Claude Code skill</span>
+<pre id="install"><code><span class="c"># install the package, and the skill for Claude Code, Codex and Antigravity</span>
 pip install git+https://github.com/darpanaswal/ControlFreak.git
 controlfreak install</code></pre>
         </div>
@@ -292,9 +292,12 @@ controlfreak install</code></pre>
             </article>
         </div>
 
-        <p class="aside">With the skill installed, you can also open Claude Code next to the PDF and ask
-            <em>“Diagnose the paper paper.pdf”</em>. Add <code>--provider api</code> to call the Anthropic API
-            with <code>ANTHROPIC_API_KEY</code> (after <code>pip install anthropic</code>). Both use Claude Haiku 5.5 by default. A run takes a few minutes.
+        <p class="aside">With the skill installed, you can also open your agent next to the PDF and ask
+            <em>“Diagnose the paper paper.pdf”</em>. The commands above use Claude Code with Claude Haiku 5.5, the
+            model behind the results below. Add <code>--provider codex</code> or <code>--provider antigravity</code>
+            to use those instead, with the model they are set to, or <code>--provider api</code> for the Anthropic API
+            (<code>ANTHROPIC_API_KEY</code>, after <code>pip install anthropic</code>). <code>--model</code> and
+            <code>--effort</code> choose another model or effort level. A run takes a few minutes.
             Finished calls are kept, so an interrupted run resumes where it stopped.</p>
     </section>
 
